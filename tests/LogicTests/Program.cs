@@ -154,7 +154,7 @@ internal static class Program
     {
         var all = RenameRules.Merge(RenameRules.Parse(File.ReadAllText(DefaultFile()), "default", null), null);
         var zh = RenameRules.ForLanguage(all, 2052);
-        Check(zh.Count == 13, "13 Chinese rules, got " + zh.Count);
+        Check(zh.Count == 14, "14 Chinese rules, got " + zh.Count);
         Check(RenameRules.Apply("生产电磁矩阵需要", zh) == "生产蓝色糖果需要", "Chinese matches inside a sentence");
         Check(RenameRules.Apply("黑雾引力透镜和引力透镜", zh) == "紫色水滴和绿色水滴", "longest Chinese first");
         Check(RenameRules.Apply("增产剂 Mk.II", zh) == "绿色果汁", "Chinese Mk.II");

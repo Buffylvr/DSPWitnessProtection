@@ -20,6 +20,7 @@ The mod ships with a default list. Right now it renames:
 | Logistics Bot | Fidget Spinner |
 | Graviton Lens | Green Drop |
 | Dark Fog Lens | Purple Drop |
+| Logistics Distributor | Top Hat |
 | Proliferator Mk.I / Mk.II / Mk.III | Orange / Green / Blue Juice |
 
 Plurals and "a/an" in descriptions follow too ("Upload Red Candies...", "You've built a Node Depleter 2000"). The Matrix Lab and the Dark Fog Matrix keep their names.

@@ -28,6 +28,8 @@ Graviton Lens = Green Drop
 Graviton Lenses = Green Drops
 Dark Fog Lens = Purple Drop
 Dark Fog Lenses = Purple Drops
+Logistics Distributor = Top Hat
+Logistics Distributors = Top Hats
 
 # Proliferators
 Proliferator Mk.I = Orange Juice
@@ -56,6 +58,7 @@ An Information Matrix = A Purple Candy
 配送运输机 = 指尖陀螺
 黑雾引力透镜 = 紫色水滴
 引力透镜 = 绿色水滴
+物流配送器 = 高顶礼帽
 增产剂 Mk.I = 橙色果汁
 增产剂 Mk.II = 绿色果汁
 增产剂 Mk.III = 蓝色果汁
