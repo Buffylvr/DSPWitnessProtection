@@ -21,9 +21,12 @@ internal static class Program
         UnchangedReturnsSameInstance();
         DefaultListCoversAllMatrices();
         PatchTargetsResolve();
+        LanguageSections();
+        ChineseDefaults();
         if (args.Contains("--report"))
         {
-            Report();
+            Report(1033, args.Contains("--quiet"));
+            Report(2052, args.Contains("--quiet"));
         }
         Console.WriteLine(failures == 0 ? "ALL PASSED" : $"{failures} FAILED");
         return failures == 0 ? 0 : 1;
@@ -110,7 +113,7 @@ internal static class Program
         {
             return;
         }
-        var r = RenameRules.Merge(RenameRules.Parse(File.ReadAllText(path), "default", null), null);
+        var r = RenameRules.ForLanguage(RenameRules.Merge(RenameRules.Parse(File.ReadAllText(path), "default", null), null), 1033);
         string[] colours = { "Electromagnetic:Blue", "Energy:Red", "Structure:Yellow", "Information:Purple", "Gravity:Green", "Universe:White" };
         foreach (string c in colours)
         {
@@ -134,12 +137,37 @@ internal static class Program
         Check(t.GetProperty("Languages") != null && t.GetMethod("NotifyLanguageChange") != null, "Languages / NotifyLanguageChange exist");
     }
 
-    // Applies the default list to the game's English text (Locale/1033/*.txt, UTF-16, "key\t#\tflags\tvalue").
-    private static void Report()
+    private static void LanguageSections()
+    {
+        var warnings = new List<string>();
+        var p = RenameRules.Parse("A = B\n[zh-CN]\n甲 = 乙\n[xx]\nC = D\n[en]\nE = F\n", "t", warnings);
+        Check(p.Count == 3, "sections count " + p.Count);
+        Check(p[0].Lcid == 1033 && p[1].Lcid == 2052 && p[2].Lcid == 1033, "section lcids");
+        Check(warnings.Count == 1, "unknown language warns");
+        var d = RenameRules.Parse("Energy Matrix = Red Candy\n[zh]\n能量矩阵 = 红色糖果\n", "d", null);
+        var l = RenameRules.Parse("[2052]\n能量矩阵 =\n", "l", null);
+        var m = RenameRules.Merge(d, l);
+        Check(RenameRules.ForLanguage(m, 1033).Count == 1 && RenameRules.ForLanguage(m, 2052).Count == 0, "local removes only the Chinese rule");
+    }
+
+    private static void ChineseDefaults()
+    {
+        var all = RenameRules.Merge(RenameRules.Parse(File.ReadAllText(DefaultFile()), "default", null), null);
+        var zh = RenameRules.ForLanguage(all, 2052);
+        Check(zh.Count == 13, "13 Chinese rules, got " + zh.Count);
+        Check(RenameRules.Apply("生产电磁矩阵需要", zh) == "生产蓝色糖果需要", "Chinese matches inside a sentence");
+        Check(RenameRules.Apply("黑雾引力透镜和引力透镜", zh) == "紫色水滴和绿色水滴", "longest Chinese first");
+        Check(RenameRules.Apply("增产剂 Mk.II", zh) == "绿色果汁", "Chinese Mk.II");
+        Check(RenameRules.Apply("增产剂 Mk.III", zh) == "蓝色果汁", "Chinese Mk.III");
+        Check(RenameRules.Apply("Energy Matrix", zh) == "Energy Matrix", "Chinese rules leave English alone");
+    }
+
+    // Applies the default list to the game's text for one language (Locale/<lcid>/*.txt, UTF-16, "key\t#\tflags\tvalue").
+    private static void Report(int lcid, bool quiet)
     {
         string dsp = Environment.GetEnvironmentVariable("DSPDir") ?? @"C:\Program Files (x86)\Steam\steamapps\common\Dyson Sphere Program";
-        string dir = Path.Combine(dsp, "Locale", "1033");
-        var r = RenameRules.Merge(RenameRules.Parse(File.ReadAllText(DefaultFile()), "default", null), null);
+        string dir = Path.Combine(dsp, "Locale", lcid.ToString());
+        var r = RenameRules.ForLanguage(RenameRules.Merge(RenameRules.Parse(File.ReadAllText(DefaultFile()), "default", null), null), lcid);
         int total = 0, changed = 0;
         foreach (string file in Directory.GetFiles(dir, "*.txt").OrderBy(f => f))
         {
@@ -156,11 +184,11 @@ internal static class Program
                 if (!ReferenceEquals(before, after))
                 {
                     changed++;
-                    Console.WriteLine($"[{Path.GetFileName(file)}] {Short(before)}\n    -> {Short(after)}");
+                    if (!quiet) Console.WriteLine($"[{Path.GetFileName(file)}] {Short(before)}\n    -> {Short(after)}");
                 }
             }
         }
-        Console.WriteLine($"REPORT: {changed} of {total} English entries change");
+        Console.WriteLine($"REPORT {lcid}: {changed} of {total} entries change ({r.Count} rules)");
     }
 
     private static string Short(string s) => s.Length > 150 ? s.Substring(0, 150) + "..." : s;

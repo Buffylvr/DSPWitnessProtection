@@ -2,7 +2,7 @@
 
 Renames things in Dyson Sphere Program **everywhere they appear**: item and recipe pickers in assemblers, the tech tree, ILS and storage slots, tooltips, descriptions, statistics, the dashboard, milestones and achievements.
 
-It works by renaming the game's own English text, so every screen picks up the new name without being patched one by one.
+It works by renaming the game's own text, so every screen picks up the new name without being patched one by one.
 
 ## Default renames
 
@@ -36,6 +36,7 @@ Iron Ingots = Iron Bars
 - Use the **English names exactly as the game shows them** (capitals matter). Only whole words match: `Energy Matrix` never changes inside another word.
 - A rename changes that text everywhere, so a recipe or tech with the same name follows the item.
 - **Your lines win over the default list.** To switch off one default, leave its right side empty: `Energy Matrix =`
+- For another game language, put its renames after a language line such as `[zh-CN]` (also `[fr]`, `[de]`, `[ja]`, `[ko]`, `[es]`, `[ru]`; `[en]` switches back).
 - To switch off all defaults, set `UseDefaultRenames = false` in `BepInEx/config/buffylvr.dsp.itemrenamer.cfg`.
 - Mod updates never overwrite your file. Changes apply the next time the game starts.
 
@@ -43,7 +44,7 @@ You can edit both files from r2modman's **Config editor**.
 
 ## Notes
 
-- English only for now: other game languages are left as they are.
+- The default list covers **English** and **Chinese (简体中文)**. Other game languages are left as they are unless you add renames for them.
 - It changes display text only. Save files, blueprints and other mods see the same items as before, so adding or removing the mod is safe.
 
 ## Install

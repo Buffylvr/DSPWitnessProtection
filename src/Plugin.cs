@@ -19,7 +19,6 @@ namespace ItemRenamer
 
         internal const string DefaultFileName = "Renames.default.txt";
         internal const string LocalFileName = "ItemRenamer.Renames.txt";
-        internal const int EnglishLcid = 1033;
 
         internal static ManualLogSource Log;
         internal static List<RenameRule> Rules = new List<RenameRule>();
@@ -104,13 +103,24 @@ namespace ItemRenamer
             sb.AppendLine("# Your lines win over the mod's default list. To switch one default off, leave the right side empty:");
             sb.AppendLine("#   Energy Matrix =");
             sb.AppendLine("# To switch all defaults off, set UseDefaultRenames = false in " + Guid + ".cfg.");
+            sb.AppendLine("#");
+            sb.AppendLine("# Lines are English unless they come after a language line, e.g. [zh-CN] for Chinese:");
+            sb.AppendLine("#   [zh-CN]");
+            sb.AppendLine("#   铁块 = 铁条");
+            sb.AppendLine("# Languages: [en] [zh-CN] [fr] [de] [ja] [ko] [es] [ru]. [en] switches back to English.");
             sb.AppendLine("# Changes apply the next time the game starts.");
             if (defaults != null && defaults.Count > 0)
             {
                 sb.AppendLine("#");
                 sb.AppendLine("# The mod's default list (for reference):");
+                int lcid = RenameRules.EnglishLcid;
                 foreach (var r in defaults)
                 {
+                    if (r.Lcid != lcid)
+                    {
+                        lcid = r.Lcid;
+                        sb.AppendLine("#   [" + lcid + "]");
+                    }
                     sb.AppendLine("#   " + r.From + " = " + r.To);
                 }
             }
@@ -144,7 +154,12 @@ namespace ItemRenamer
             try
             {
                 var languages = Localization.Languages;
-                if (languages == null || (uint)index >= languages.Length || languages[index].lcId != Plugin.EnglishLcid)
+                if (languages == null || (uint)index >= languages.Length)
+                {
+                    return;
+                }
+                List<RenameRule> rules = RenameRules.ForLanguage(Plugin.Rules, languages[index].lcId);
+                if (rules.Count == 0)
                 {
                     return;
                 }
@@ -155,8 +170,8 @@ namespace ItemRenamer
                     return;
                 }
                 Patched.Add(table);
-                int changed = RenameRules.ApplyAll(table, Plugin.Rules);
-                Plugin.Log.LogInfo($"Renamed text in {changed} English entries");
+                int changed = RenameRules.ApplyAll(table, rules);
+                Plugin.Log.LogInfo($"Renamed text in {changed} entries for {languages[index].name} ({languages[index].lcId})");
             }
             catch (Exception e)
             {

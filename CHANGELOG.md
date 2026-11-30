@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.0.0
-- First release: renames English game text everywhere (items, recipes, tech tree, descriptions, stations, stats).
+- First release: renames game text everywhere (items, recipes, tech tree, descriptions, stations, stats).
 - Default list: science matrices become Blue / Red / Yellow / Purple / Green / White Candy; Advanced Mining Machine = Node Depleter 2000; Logistics Bot = Fidget Spinner; Graviton Lens = Green Drop; Dark Fog Lens = Purple Drop; Proliferator Mk.I/II/III = Orange / Green / Blue Juice.
+- Chinese (简体中文) default renames; per-language sections like `[zh-CN]` in rename files.
 - Local overrides in `BepInEx/config/ItemRenamer.Renames.txt`.

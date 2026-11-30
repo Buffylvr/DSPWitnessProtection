@@ -1,7 +1,8 @@
 # Item Renamer - default rename list (ships with the mod; updates replace this file).
 # Put your own renames in BepInEx/config/ItemRenamer.Renames.txt instead: they win over these.
 #
-# Format: Old name = New name   (English, capitals matter, whole words only)
+# Format: Old name = New name   (capitals matter, whole words only)
+# Lines are English until a [language] line; [zh-CN] starts the Chinese renames.
 
 # Science matrices -> candy, by colour
 Electromagnetic Matrix = Blue Candy
@@ -42,3 +43,19 @@ an Energy Matrix = a Red Candy
 An Energy Matrix = A Red Candy
 an Information Matrix = a Purple Candy
 An Information Matrix = A Purple Candy
+
+[zh-CN]
+# Chinese (简体中文). No plurals or articles needed.
+电磁矩阵 = 蓝色糖果
+能量矩阵 = 红色糖果
+结构矩阵 = 黄色糖果
+信息矩阵 = 紫色糖果
+引力矩阵 = 绿色糖果
+宇宙矩阵 = 白色糖果
+大型采矿机 = 矿脉榨干机2000
+配送运输机 = 指尖陀螺
+黑雾引力透镜 = 紫色水滴
+引力透镜 = 绿色水滴
+增产剂 Mk.I = 橙色果汁
+增产剂 Mk.II = 绿色果汁
+增产剂 Mk.III = 蓝色果汁

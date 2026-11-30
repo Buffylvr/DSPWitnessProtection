@@ -11,6 +11,7 @@ namespace ItemRenamer
         public string From;
         public string To;
         public string Source; // file and line, for the log
+        public int Lcid = RenameRules.EnglishLcid; // game language the rule applies to
     }
 
     /// <summary>
@@ -34,10 +35,29 @@ namespace ItemRenamer
                 return rules;
             }
             string[] lines = text.Replace("\r\n", "\n").Split('\n');
+            int lcid = EnglishLcid;
             for (int i = 0; i < lines.Length; i++)
             {
                 string line = lines[i].Trim();
                 if (line.Length == 0 || line[0] == '#')
+                {
+                    continue;
+                }
+                if (line[0] == '[' && line[line.Length - 1] == ']')
+                {
+                    int? parsed = ParseLanguage(line.Substring(1, line.Length - 2));
+                    if (parsed == null)
+                    {
+                        warnings?.Add($"{sourceName} line {i + 1}: unknown language {line}; its renames are skipped until the next [language] line");
+                        lcid = -1;
+                    }
+                    else
+                    {
+                        lcid = parsed.Value;
+                    }
+                    continue;
+                }
+                if (lcid < 0)
                 {
                     continue;
                 }
@@ -54,9 +74,37 @@ namespace ItemRenamer
                     warnings?.Add($"{sourceName} line {i + 1}: nothing before '=', skipped");
                     continue;
                 }
-                rules.Add(new RenameRule { From = from, To = to, Source = $"{sourceName} line {i + 1}" });
+                rules.Add(new RenameRule { From = from, To = to, Source = $"{sourceName} line {i + 1}", Lcid = lcid });
             }
             return rules;
+        }
+
+        public const int EnglishLcid = 1033;
+
+        private static readonly Dictionary<string, int> LanguageTags = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+        {
+            { "en", 1033 }, { "en-US", 1033 }, { "English", 1033 },
+            { "zh", 2052 }, { "zh-CN", 2052 }, { "Chinese", 2052 },
+            { "fr", 1036 }, { "fr-FR", 1036 }, { "de", 1031 }, { "de-DE", 1031 },
+            { "ja", 1041 }, { "ja-JP", 1041 }, { "ko", 1042 }, { "ko-KR", 1042 },
+            { "es", 3082 }, { "es-ES", 3082 }, { "ru", 1049 }, { "ru-RU", 1049 },
+        };
+
+        /// <summary>"[zh-CN]", "[zh]", "[2052]"... -> the game's language id (LCID).</summary>
+        public static int? ParseLanguage(string tag)
+        {
+            tag = tag.Trim();
+            if (LanguageTags.TryGetValue(tag, out int lcid))
+            {
+                return lcid;
+            }
+            return int.TryParse(tag, out lcid) && lcid > 0 ? lcid : (int?)null;
+        }
+
+        /// <summary>The active rules for one game language.</summary>
+        public static List<RenameRule> ForLanguage(List<RenameRule> rules, int lcid)
+        {
+            return rules?.FindAll(r => r.Lcid == lcid) ?? new List<RenameRule>();
         }
 
         /// <summary>
@@ -69,11 +117,12 @@ namespace ItemRenamer
             var order = new List<string>();
             void Add(RenameRule r)
             {
-                if (!byFrom.ContainsKey(r.From))
+                string key = r.Lcid + "\u0001" + r.From;
+                if (!byFrom.ContainsKey(key))
                 {
-                    order.Add(r.From);
+                    order.Add(key);
                 }
-                byFrom[r.From] = r;
+                byFrom[key] = r;
             }
             if (defaults != null)
             {
@@ -102,7 +151,10 @@ namespace ItemRenamer
             return result;
         }
 
-        private static bool IsWordChar(char c) => char.IsLetterOrDigit(c);
+        // Letters and digits join words, except CJK/kana/hangul ("other letters"): those languages don't use
+        // spaces, so a Chinese name must match inside a sentence.
+        private static bool IsWordChar(char c) =>
+            char.IsLetterOrDigit(c) && char.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.OtherLetter;
 
         /// <summary>Applies the rules to one string. Returns the same instance when nothing matched.</summary>
         public static string Apply(string s, List<RenameRule> rules)
