@@ -1,0 +1,18 @@
+# Item Renamer - default rename list (ships with the mod; updates replace this file).
+# Put your own renames in BepInEx/config/ItemRenamer.Renames.txt instead: they win over these.
+#
+# Format: Old name = New name   (English, capitals matter, whole words only)
+
+# Science matrices -> candy, by colour
+Electromagnetic Matrix = Blue Candy
+Electromagnetic Matrices = Blue Candies
+Energy Matrix = Red Candy
+Energy Matrices = Red Candies
+Structure Matrix = Yellow Candy
+Structure Matrices = Yellow Candies
+Information Matrix = Purple Candy
+Information Matrices = Purple Candies
+Gravity Matrix = Green Candy
+Gravity Matrices = Green Candies
+Universe Matrix = White Candy
+Universe Matrices = White Candies

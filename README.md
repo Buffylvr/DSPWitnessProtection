@@ -1,0 +1,55 @@
+# Item Renamer
+
+Renames things in Dyson Sphere Program **everywhere they appear**: item and recipe pickers in assemblers, the tech tree, ILS and storage slots, tooltips, descriptions, statistics, the dashboard, milestones and achievements.
+
+It works by renaming the game's own English text, so every screen picks up the new name without being patched one by one.
+
+## Default renames
+
+The mod ships with a default list. Right now it turns the science matrices into candy:
+
+| Game name | Renamed to |
+|---|---|
+| Electromagnetic Matrix | Blue Candy |
+| Energy Matrix | Red Candy |
+| Structure Matrix | Yellow Candy |
+| Information Matrix | Purple Candy |
+| Gravity Matrix | Green Candy |
+| Universe Matrix | White Candy |
+
+Plurals in descriptions follow too ("Upload Red Candies to unlock..."). The Matrix Lab and the Dark Fog Matrix keep their names.
+
+## Your own renames
+
+On first start the mod creates `BepInEx/config/ItemRenamer.Renames.txt`. Add one line per rename:
+
+```
+Iron Ingot = Iron Bar
+Iron Ingots = Iron Bars
+```
+
+- Use the **English names exactly as the game shows them** (capitals matter). Only whole words match: `Energy Matrix` never changes inside another word.
+- A rename changes that text everywhere, so a recipe or tech with the same name follows the item.
+- **Your lines win over the default list.** To switch off one default, leave its right side empty: `Energy Matrix =`
+- To switch off all defaults, set `UseDefaultRenames = false` in `BepInEx/config/buffylvr.dsp.itemrenamer.cfg`.
+- Mod updates never overwrite your file. Changes apply the next time the game starts.
+
+You can edit both files from r2modman's **Config editor**.
+
+## Notes
+
+- English only for now: other game languages are left as they are.
+- It changes display text only. Save files, blueprints and other mods see the same items as before, so adding or removing the mod is safe.
+
+## Install
+
+Install with r2modman / Thunderstore Mod Manager, or copy the files into `BepInEx/plugins/ItemRenamer/` (keep `Renames.default.txt` next to `ItemRenamer.dll`).
+
+## Building
+
+```
+dotnet build -c Release
+cd tests/LogicTests && dotnet run -c Release -- --report
+```
+
+`--report` applies the default list to the game's English text files and prints every entry that changes.

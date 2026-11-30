@@ -1,0 +1,9 @@
+{
+  "name": "ItemRenamer",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/Buffylvr/DSPItemRenamer",
+  "description": "Rename items, recipes and techs everywhere they show (assemblers, tech tree, ILS, tooltips, stats). Ships a candy list for the science matrices; add your own renames in a config file.",
+  "dependencies": [
+    "xiaoye97-BepInEx-5.4.17"
+  ]
+}
