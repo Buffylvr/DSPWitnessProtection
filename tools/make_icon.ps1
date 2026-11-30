@@ -1,4 +1,4 @@
-# Draws icon.png (256x256): a wrapped candy in the six science colours with a rename tag.
+# Draws icon.png (256x256): the striped candy in disguise (glasses, eyebrows, fake mustache) - Witness Protection.
 # Usage: powershell -ExecutionPolicy Bypass -File tools\make_icon.ps1
 Add-Type -AssemblyName System.Drawing
 $out = Join-Path (Split-Path $PSScriptRoot -Parent) "icon.png"
@@ -8,38 +8,58 @@ $g.SmoothingMode = "AntiAlias"
 $g.Clear([System.Drawing.Color]::FromArgb(255, 18, 28, 48))
 
 function C($r, $gr, $b) { [System.Drawing.Color]::FromArgb(255, $r, $gr, $b) }
+function P($x, $y) { New-Object System.Drawing.Point $x, $y }
+function Brush($c) { New-Object System.Drawing.SolidBrush $c }
 
-# wrapper twists (left and right fans)
-$wrap = New-Object System.Drawing.SolidBrush (C 235 235 245)
+# wrapper twists
+$wrap = Brush (C 235 235 245)
 $edge = New-Object System.Drawing.Pen (C 120 200 255), 4
-$left = [System.Drawing.Point[]]@((New-Object System.Drawing.Point 78, 118), (New-Object System.Drawing.Point 18, 72), (New-Object System.Drawing.Point 30, 118), (New-Object System.Drawing.Point 14, 166), (New-Object System.Drawing.Point 78, 128))
-$right = [System.Drawing.Point[]]@((New-Object System.Drawing.Point 178, 118), (New-Object System.Drawing.Point 238, 72), (New-Object System.Drawing.Point 226, 118), (New-Object System.Drawing.Point 242, 166), (New-Object System.Drawing.Point 178, 128))
+$left = [System.Drawing.Point[]]@((P 66 120), (P 8 70), (P 22 124), (P 6 178), (P 66 136))
+$right = [System.Drawing.Point[]]@((P 190 120), (P 248 70), (P 234 124), (P 250 178), (P 190 136))
 $g.FillPolygon($wrap, $left); $g.DrawPolygon($edge, $left)
 $g.FillPolygon($wrap, $right); $g.DrawPolygon($edge, $right)
 
-# candy body: six colour stripes clipped to an ellipse
+# candy body: six science-colour stripes clipped to an ellipse
+$bx = 52; $by = 64; $bw = 152; $bh = 128
 $body = New-Object System.Drawing.Drawing2D.GraphicsPath
-$body.AddEllipse(62, 70, 132, 108)
+$body.AddEllipse($bx, $by, $bw, $bh)
 $g.SetClip($body)
 $cols = @((C 70 130 255), (C 235 60 60), (C 245 200 40), (C 160 80 230), (C 60 200 110), (C 245 245 245))
 for ($i = 0; $i -lt 6; $i++) {
-    $b = New-Object System.Drawing.SolidBrush $cols[$i]
-    $pts = [System.Drawing.Point[]]@((New-Object System.Drawing.Point (60 + 24 * $i), 60), (New-Object System.Drawing.Point (86 + 24 * $i + 60 * [int]($i -eq 5)), 60), (New-Object System.Drawing.Point (56 + 24 * $i + 60 * [int]($i -eq 5)), 190), (New-Object System.Drawing.Point (30 + 24 * $i - 40 * [int]($i -eq 0)), 190))
-    $g.FillPolygon($b, $pts)
+    $x0 = 40 + 28 * $i
+    $w = 30; if ($i -eq 5) { $w = 120 }
+    $pts = [System.Drawing.Point[]]@((P ($x0 + 30) 50), (P ($x0 + 30 + $w) 50), (P ($x0 + $w) 210), (P ($x0 - 20 * [int]($i -eq 0)) 210))
+    $g.FillPolygon((Brush $cols[$i]), $pts)
 }
 $g.ResetClip()
-$g.DrawEllipse((New-Object System.Drawing.Pen (C 255 255 255), 5), 62, 70, 132, 108)
-# shine
-$g.FillEllipse((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(110, 255, 255, 255))), 88, 84, 40, 20)
+$g.DrawEllipse((New-Object System.Drawing.Pen (C 255 255 255), 5), $bx, $by, $bw, $bh)
 
-# rename tag: "Aa" label at the bottom
-$tag = New-Object System.Drawing.Drawing2D.GraphicsPath
-$tag.AddRectangle((New-Object System.Drawing.Rectangle 66, 196, 124, 44))
-$g.FillPath((New-Object System.Drawing.SolidBrush (C 120 200 255)), $tag)
-$font = New-Object System.Drawing.Font "Segoe UI", 22, ([System.Drawing.FontStyle]::Bold)
+# disguise: bushy eyebrows, round black glasses, big nose, fake mustache
+$black = Brush (C 20 20 24)
+$frame = New-Object System.Drawing.Pen (C 20 20 24), 7
+$g.FillEllipse($black, 74, 88, 46, 14)      # eyebrows
+$g.FillEllipse($black, 136, 88, 46, 14)
+$g.DrawEllipse($frame, 80, 102, 40, 34)     # glasses
+$g.DrawEllipse($frame, 136, 102, 40, 34)
+$g.DrawLine($frame, 120, 116, 136, 116)     # bridge
+$g.FillEllipse((Brush ([System.Drawing.Color]::FromArgb(150, 180, 220, 255))), 84, 106, 32, 26)
+$g.FillEllipse((Brush ([System.Drawing.Color]::FromArgb(150, 180, 220, 255))), 140, 106, 32, 26)
+$g.FillEllipse((Brush (C 240 170 140)), 113, 118, 30, 30)   # nose
+$g.DrawEllipse((New-Object System.Drawing.Pen (C 150 90 70), 3), 113, 118, 30, 30)
+$must = New-Object System.Drawing.Drawing2D.GraphicsPath  # mustache: two curled halves
+$must.AddBezier((P 128 150), (P 112 140), (P 84 142), (P 76 160))
+$must.AddBezier((P 76 160), (P 92 170), (P 116 166), (P 128 158))
+$must.AddBezier((P 128 158), (P 140 166), (P 164 170), (P 180 160))
+$must.AddBezier((P 180 160), (P 172 142), (P 144 140), (P 128 150))
+$g.FillPath($black, $must)
+
+# "?" name tag: the item's old name is classified
+$tag = New-Object System.Drawing.Rectangle 70, 206, 116, 40
+$g.FillRectangle((Brush (C 120 200 255)), $tag)
+$font = New-Object System.Drawing.Font "Segoe UI", 20, ([System.Drawing.FontStyle]::Bold)
 $fmt = New-Object System.Drawing.StringFormat
 $fmt.Alignment = "Center"; $fmt.LineAlignment = "Center"
-$g.DrawString("A > B", $font, (New-Object System.Drawing.SolidBrush (C 18 28 48)), (New-Object System.Drawing.RectangleF 66, 196, 124, 44), $fmt)
+$g.DrawString("???", $font, (Brush (C 18 28 48)), (New-Object System.Drawing.RectangleF 70, 206, 116, 40), $fmt)
 
 $g.Dispose()
 $bmp.Save($out, [System.Drawing.Imaging.ImageFormat]::Png)
