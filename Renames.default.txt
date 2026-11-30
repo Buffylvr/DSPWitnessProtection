@@ -16,3 +16,29 @@ Gravity Matrix = Green Candy
 Gravity Matrices = Green Candies
 Universe Matrix = White Candy
 Universe Matrices = White Candies
+
+# Buildings and items
+Advanced Mining Machine = Node Depleter 2000
+Advanced Mining Machines = Node Depleter 2000s
+Logistics Bot = Fidget Spinner
+Logistics Bots = Fidget Spinners
+logistics bot = fidget spinner
+Graviton Lens = Green Drop
+Graviton Lenses = Green Drops
+Dark Fog Lens = Purple Drop
+Dark Fog Lenses = Purple Drops
+
+# Proliferators
+Proliferator Mk.I = Orange Juice
+Proliferator Mk.II = Green Juice
+Proliferator Mk.III = Blue Juice
+
+# Grammar: "an" before names that now start with a consonant
+an Advanced Mining Machine = a Node Depleter 2000
+An Advanced Mining Machine = A Node Depleter 2000
+an Electromagnetic Matrix = a Blue Candy
+An Electromagnetic Matrix = A Blue Candy
+an Energy Matrix = a Red Candy
+An Energy Matrix = A Red Candy
+an Information Matrix = a Purple Candy
+An Information Matrix = A Purple Candy

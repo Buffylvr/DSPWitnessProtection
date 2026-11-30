@@ -6,7 +6,7 @@ It works by renaming the game's own English text, so every screen picks up the n
 
 ## Default renames
 
-The mod ships with a default list. Right now it turns the science matrices into candy:
+The mod ships with a default list. Right now it renames:
 
 | Game name | Renamed to |
 |---|---|
@@ -16,8 +16,13 @@ The mod ships with a default list. Right now it turns the science matrices into 
 | Information Matrix | Purple Candy |
 | Gravity Matrix | Green Candy |
 | Universe Matrix | White Candy |
+| Advanced Mining Machine | Node Depleter 2000 |
+| Logistics Bot | Fidget Spinner |
+| Graviton Lens | Green Drop |
+| Dark Fog Lens | Purple Drop |
+| Proliferator Mk.I / Mk.II / Mk.III | Orange / Green / Blue Juice |
 
-Plurals in descriptions follow too ("Upload Red Candies to unlock..."). The Matrix Lab and the Dark Fog Matrix keep their names.
+Plurals and "a/an" in descriptions follow too ("Upload Red Candies...", "You've built a Node Depleter 2000"). The Matrix Lab and the Dark Fog Matrix keep their names.
 
 ## Your own renames
 

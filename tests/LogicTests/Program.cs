@@ -118,6 +118,10 @@ internal static class Program
             Check(RenameRules.Apply(p[0] + " Matrix", r) == p[1] + " Candy", p[0] + " singular");
             Check(RenameRules.Apply(p[0] + " Matrices", r) == p[1] + " Candies", p[0] + " plural");
         }
+        Check(RenameRules.Apply("Proliferator Mk.II and Proliferator Mk.III", r) == "Green Juice and Blue Juice", "Mk.II vs Mk.III");
+        Check(RenameRules.Apply("You've built an Advanced Mining Machine.", r) == "You've built a Node Depleter 2000.", "article fix");
+        Check(RenameRules.Apply("+{0} logistics bot flight speed", r) == "+{0} fidget spinner flight speed", "lowercase bot");
+        Check(RenameRules.Apply("Dark Fog Lens", r) == "Purple Drop", "Dark Fog Lens");
         Check(RenameRules.Apply("Matrix Lab", r) == "Matrix Lab", "Matrix Lab untouched");
         Check(RenameRules.Apply("Dark Fog Matrix", r) == "Dark Fog Matrix", "Dark Fog Matrix untouched");
     }
