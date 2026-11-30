@@ -2,6 +2,8 @@
 
 Gives your items new identities. Renames things in Dyson Sphere Program **everywhere they appear**: item and recipe pickers in assemblers, the tech tree, ILS and storage slots, tooltips, descriptions, statistics, the dashboard, milestones and achievements.
 
+![White Candy tooltip in game](https://raw.githubusercontent.com/Buffylvr/DSPWitnessProtection/main/docs/screenshots/white-candy-tooltip.png)
+
 It works by renaming the game's own text, so every screen picks up the new name without being patched one by one.
 
 ## Default renames
