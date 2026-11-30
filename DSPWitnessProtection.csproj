@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
-    <AssemblyName>ItemRenamer</AssemblyName>
-    <RootNamespace>ItemRenamer</RootNamespace>
+    <AssemblyName>DSPWitnessProtection</AssemblyName>
+    <RootNamespace>DSPWitnessProtection</RootNamespace>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>

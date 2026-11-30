@@ -1,5 +1,5 @@
-# Item Renamer - default rename list (ships with the mod; updates replace this file).
-# Put your own renames in BepInEx/config/ItemRenamer.Renames.txt instead: they win over these.
+# DSP Witness Protection - default rename list (ships with the mod; updates replace this file).
+# Put your own renames in BepInEx/config/DSPWitnessProtection.Renames.txt instead: they win over these.
 #
 # Format: Old name = New name   (capitals matter, whole words only)
 # Lines are English until a [language] line; [zh-CN] starts the Chinese renames.

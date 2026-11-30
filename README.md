@@ -1,6 +1,6 @@
-# Item Renamer
+# DSP Witness Protection
 
-Renames things in Dyson Sphere Program **everywhere they appear**: item and recipe pickers in assemblers, the tech tree, ILS and storage slots, tooltips, descriptions, statistics, the dashboard, milestones and achievements.
+Gives your items new identities. Renames things in Dyson Sphere Program **everywhere they appear**: item and recipe pickers in assemblers, the tech tree, ILS and storage slots, tooltips, descriptions, statistics, the dashboard, milestones and achievements.
 
 It works by renaming the game's own text, so every screen picks up the new name without being patched one by one.
 
@@ -27,7 +27,7 @@ Plurals and "a/an" in descriptions follow too ("Upload Red Candies...", "You've 
 
 ## Your own renames
 
-On first start the mod creates `BepInEx/config/ItemRenamer.Renames.txt`. Add one line per rename:
+On first start the mod creates `BepInEx/config/DSPWitnessProtection.Renames.txt`. Add one line per rename:
 
 ```
 Iron Ingot = Iron Bar
@@ -38,7 +38,7 @@ Iron Ingots = Iron Bars
 - A rename changes that text everywhere, so a recipe or tech with the same name follows the item.
 - **Your lines win over the default list.** To switch off one default, leave its right side empty: `Energy Matrix =`
 - For another game language, put its renames after a language line such as `[zh-CN]` (also `[fr]`, `[de]`, `[ja]`, `[ko]`, `[es]`, `[ru]`; `[en]` switches back).
-- To switch off all defaults, set `UseDefaultRenames = false` in `BepInEx/config/buffylvr.dsp.itemrenamer.cfg`.
+- To switch off all defaults, set `UseDefaultRenames = false` in `BepInEx/config/buffylvr.dsp.witnessprotection.cfg`.
 - Mod updates never overwrite your file. Changes apply the next time the game starts.
 
 You can edit both files from r2modman's **Config editor**.
@@ -50,7 +50,7 @@ You can edit both files from r2modman's **Config editor**.
 
 ## Install
 
-Install with r2modman / Thunderstore Mod Manager, or copy the files into `BepInEx/plugins/ItemRenamer/` (keep `Renames.default.txt` next to `ItemRenamer.dll`).
+Install with r2modman / Thunderstore Mod Manager, or copy the files into `BepInEx/plugins/DSPWitnessProtection/` (keep `Renames.default.txt` next to `DSPWitnessProtection.dll`).
 
 ## Building
 

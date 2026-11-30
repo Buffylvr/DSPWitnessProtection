@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using ItemRenamer;
+using DSPWitnessProtection;
 
 // Offline checks of the rename rules. No game code runs here.
 // --report also applies the shipped default list to the game's English text files and prints every change.

@@ -14,7 +14,7 @@ if ($pluginVersion -ne $version) { throw "Plugin.cs version $pluginVersion != ma
 
 $dotnet = Join-Path $env:USERPROFILE ".dotnet\dotnet.exe"
 if (-not (Test-Path $dotnet)) { $dotnet = "dotnet" }
-& $dotnet build (Join-Path $root "ItemRenamer.csproj") -c Release -nologo -v q
+& $dotnet build (Join-Path $root "DSPWitnessProtection.csproj") -c Release -nologo -v q
 if ($LASTEXITCODE -ne 0) { throw "build failed" }
 
 $dist = Join-Path $root "dist"
@@ -26,7 +26,7 @@ Copy-Item (Join-Path $root "manifest.json") $stage
 Copy-Item (Join-Path $root "README.md") $stage
 Copy-Item (Join-Path $root "CHANGELOG.md") $stage
 Copy-Item (Join-Path $root "icon.png") $stage
-Copy-Item (Join-Path $root "bin\Release\ItemRenamer.dll") $stage
+Copy-Item (Join-Path $root "bin\Release\DSPWitnessProtection.dll") $stage
 Copy-Item (Join-Path $root "Renames.default.txt") $stage
 
 $zip = Join-Path $dist "$Team-$name-$version.zip"

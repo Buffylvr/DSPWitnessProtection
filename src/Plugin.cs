@@ -7,18 +7,18 @@ using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
 
-namespace ItemRenamer
+namespace DSPWitnessProtection
 {
     [BepInPlugin(Guid, Name, Version)]
     [BepInProcess("DSPGAME.exe")]
     public class Plugin : BaseUnityPlugin
     {
-        public const string Guid = "buffylvr.dsp.itemrenamer";
-        public const string Name = "Item Renamer";
+        public const string Guid = "buffylvr.dsp.witnessprotection";
+        public const string Name = "DSP Witness Protection";
         public const string Version = "1.0.0";
 
         internal const string DefaultFileName = "Renames.default.txt";
-        internal const string LocalFileName = "ItemRenamer.Renames.txt";
+        internal const string LocalFileName = "DSPWitnessProtection.Renames.txt";
 
         internal static ManualLogSource Log;
         internal static List<RenameRule> Rules = new List<RenameRule>();
@@ -93,7 +93,7 @@ namespace ItemRenamer
         private static string LocalTemplate(List<RenameRule> defaults)
         {
             var sb = new System.Text.StringBuilder();
-            sb.AppendLine("# Item Renamer - your own renames. This file is yours: mod updates never overwrite it.");
+            sb.AppendLine("# DSP Witness Protection - your own renames. This file is yours: mod updates never overwrite it.");
             sb.AppendLine("#");
             sb.AppendLine("# One rename per line:   Old name = New name");
             sb.AppendLine("# Use the English names exactly as the game shows them (capitals matter).");

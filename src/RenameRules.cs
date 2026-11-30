@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
-namespace ItemRenamer
+namespace DSPWitnessProtection
 {
     /// <summary>One "Old text = New text" rule.</summary>
     internal sealed class RenameRule
