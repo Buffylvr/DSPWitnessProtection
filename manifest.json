@@ -1,6 +1,6 @@
 {
   "name": "DSPWitnessProtection",
-  "version_number": "1.0.1",
+  "version_number": "1.0.2",
   "website_url": "https://github.com/Buffylvr/DSPWitnessProtection",
   "description": "New identities for your items. Rename items, recipes and techs everywhere they show (assemblers, tech tree, ILS, tooltips, stats). Ships a fun default list (matrices become candy, proliferator becomes juice...); add your own in a config file.",
   "dependencies": [

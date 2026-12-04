@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+- Ray Receiver window: the caption over the lens slot names the lens actually in it (Purple Drop when a Dark Fog
+  Lens is inside). The game always captions it "Graviton Lens", which read as "Green Drop" over a purple drop.
+
 ## 1.0.1
 - New icon (the in-game White Candy tooltip) and a README screenshot.
 

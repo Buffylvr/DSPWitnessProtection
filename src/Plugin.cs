@@ -15,7 +15,7 @@ namespace DSPWitnessProtection
     {
         public const string Guid = "buffylvr.dsp.witnessprotection";
         public const string Name = "DSP Witness Protection";
-        public const string Version = "1.0.1";
+        public const string Version = "1.0.2";
 
         internal const string DefaultFileName = "Renames.default.txt";
         internal const string LocalFileName = "DSPWitnessProtection.Renames.txt";
@@ -37,6 +37,7 @@ namespace DSPWitnessProtection
 
             harmony = new Harmony(Guid);
             harmony.PatchAll(typeof(LocalizationPatch));
+            harmony.PatchAll(typeof(LensLabelPatch));
 
             // If the game loaded its text before this plugin, rename the table that's already in use.
             if (Localization.Loaded)
