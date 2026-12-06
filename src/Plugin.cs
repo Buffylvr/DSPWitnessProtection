@@ -15,7 +15,7 @@ namespace DSPWitnessProtection
     {
         public const string Guid = "buffylvr.dsp.witnessprotection";
         public const string Name = "DSP Witness Protection";
-        public const string Version = "1.0.2";
+        public const string Version = "1.1.0";
 
         internal const string DefaultFileName = "Renames.default.txt";
         internal const string LocalFileName = "DSPWitnessProtection.Renames.txt";

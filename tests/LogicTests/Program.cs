@@ -26,7 +26,7 @@ internal static class Program
         if (args.Contains("--report"))
         {
             Report(1033, args.Contains("--quiet"));
-            Report(2052, args.Contains("--quiet"));
+            foreach (int l in new[] { 2052, 1036, 1031, 1041, 1042, 3082, 1049 }) Report(l, args.Contains("--quiet") && l != int.Parse(Environment.GetEnvironmentVariable("SHOWLANG") ?? "0"));
         }
         Console.WriteLine(failures == 0 ? "ALL PASSED" : $"{failures} FAILED");
         return failures == 0 ? 0 : 1;

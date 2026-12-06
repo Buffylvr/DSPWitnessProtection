@@ -47,7 +47,8 @@ You can edit both files from r2modman's **Config editor**.
 
 ## Notes
 
-- The default list covers **English** and **Chinese (简体中文)**. Other game languages are left as they are unless you add renames for them.
+- The default list covers every language the game offers: English, Chinese (简体中文), French, German, Japanese, Korean, Spanish and Russian. It follows the language the game is set to.
+- **Every language but English was written by an AI language model, best effort.** The jokes may land oddly; corrections and better names are welcome (open an issue, or put your own in `BepInEx/config/DSPWitnessProtection.Renames.txt`).
 - It changes display text only. Save files, blueprints and other mods see the same items as before, so adding or removing the mod is safe.
 
 ## Install

@@ -2,7 +2,8 @@
 # Put your own renames in BepInEx/config/DSPWitnessProtection.Renames.txt instead: they win over these.
 #
 # Format: Old name = New name   (capitals matter, whole words only)
-# Lines are English until a [language] line; [zh-CN] starts the Chinese renames.
+# Lines are English until a [language] line; [zh-CN], [fr-FR], [de-DE], [ja-JP], [ko-KR], [es-ES] and [ru-RU] start the
+# other languages' renames. Every language but English was written by an AI language model, best effort.
 
 # Science matrices -> candy, by colour
 Electromagnetic Matrix = Blue Candy
@@ -47,7 +48,7 @@ an Information Matrix = a Purple Candy
 An Information Matrix = A Purple Candy
 
 [zh-CN]
-# Chinese (简体中文). No plurals or articles needed.
+# Chinese (简体中文). No plurals or articles needed. 名称由 AI 语言模型编写，尽力而为。
 电磁矩阵 = 蓝色糖果
 能量矩阵 = 红色糖果
 结构矩阵 = 黄色糖果
@@ -62,3 +63,174 @@ An Information Matrix = A Purple Candy
 增产剂 Mk.I = 橙色果汁
 增产剂 Mk.II = 绿色果汁
 增产剂 Mk.III = 蓝色果汁
+
+[fr-FR]
+# Français. Noms inventés par un modèle de langage IA, au mieux : corrections et meilleures blagues bienvenues.
+# Matrices -> sucettes (féminin, comme « matrice »), par couleur
+Matrice électromagnétique = Sucette bleue
+matrice électromagnétique = sucette bleue
+Matrice énergétique = Sucette rouge
+matrice énergétique = sucette rouge
+Matrice structurelle = Sucette jaune
+matrice structurelle = sucette jaune
+Matrice informationnelle = Sucette violette
+matrice informationnelle = sucette violette
+Matrice gravitationnelle = Sucette verte
+matrice gravitationnelle = sucette verte
+Matrice universelle = Sucette blanche
+matrice universelle = sucette blanche
+Matrices universelles = Sucettes blanches
+matrices universelles = sucettes blanches
+# Bâtiments et objets
+Mine avancée = Aspiratrice de filons 2000
+mine avancée = aspiratrice de filons 2000
+mines avancées = aspiratrices de filons 2000
+Robot logistique = Hand spinner
+robot logistique = hand spinner
+robots logistiques = hand spinners
+Lentille de la Nuée des ombres = Goutte violette
+Lentille gravitationnelle = Goutte verte
+lentilles gravitationnelles = gouttes vertes
+Distributeur logistique = Chapeau haut-de-forme
+distributeur logistique = chapeau haut-de-forme
+distributeurs logistiques = chapeaux haut-de-forme
+# Multiplicateurs (le jeu met des espaces insécables dans ces noms)
+Multiplicateur MK I = Jus d'orange
+Multiplicateur MK II = Jus vert
+Multiplicateur MK III = Jus bleu
+
+[de-DE]
+# Deutsch. Namen von einem KI-Sprachmodell erfunden, nach bestem Bemühen: Korrekturen und bessere Witze willkommen.
+# Matrizen -> Bonbons, nach Farbe
+Elektromagnetische Matrizen = Blaubonbons
+Elektromagnetische Matrix = Blaubonbon
+Energiematrizen = Rotbonbons
+Energiematrix = Rotbonbon
+Strukturmatrizen = Gelbbonbons
+Strukturmatrix = Gelbbonbon
+Informationsmatrizen = Lilabonbons
+Informationsmatrix = Lilabonbon
+Gravitationsmatrizen = Grünbonbons
+Gravitationsmatrix = Grünbonbon
+Universumsmatrizen = Weißbonbons
+Universumsmatrix = Weißbonbon
+# Gebäude und Gegenstände
+Große Bergbaumaschinen = Adernvernichterinnen 2000
+Große Bergbaumaschine = Adernvernichterin 2000
+Fracht-Bots = Fidget-Spinner
+Fracht-Bot = Fidget-Spinner
+Dunkelnebel-Linse = Lilaperle
+Gravitationslinsen = Grünperlen
+Gravitationslinse = Grünperle
+Frachtverteilern = Zylinderhüten
+Frachtverteilers = Zylinderhuts
+Frachtverteiler = Zylinderhut
+Proliferator Typ I = Orangensaft
+Proliferator Typ II = Grünsaft
+Proliferator Typ III = Blausaft
+
+[ja-JP]
+# 日本語。名前は AI 言語モデルが考えたものです（ベストエフォート）。修正やもっと面白い案を歓迎します。
+電磁マトリクス = 青いキャンディ
+エネルギーマトリクス = 赤いキャンディ
+構造マトリクス = 黄色いキャンディ
+情報マトリクス = 紫のキャンディ
+引力マトリクス = 緑のキャンディ
+宇宙マトリクス = 白いキャンディ
+大型採鉱機 = 鉱脈しぼり機2000
+配送ボット = ハンドスピナー
+ダークフォグレンズ = 紫のしずく
+引力レンズ = 緑のしずく
+物流配送機 = シルクハット
+増産剤 Mk.I = オレンジジュース
+増産剤 Mk.II = 緑のジュース
+増産剤 Mk.III = 青いジュース
+
+[ko-KR]
+# 한국어. 이름은 AI 언어 모델이 지었습니다(최선을 다함). 수정이나 더 웃긴 아이디어 환영.
+전자기 매트릭스 = 파란 사탕
+에너지 매트릭스 = 빨간 사탕
+구조 매트릭스 = 노란 사탕
+정보 매트릭스 = 보라 사탕
+중력 매트릭스 = 초록 사탕
+우주 매트릭스 = 하얀 사탕
+고급 채굴기 = 광맥 고갈기 2000
+물류 봇 = 피젯 스피너
+다크 포그 중력 렌즈 = 보라 물방울
+중력 렌즈 = 초록 물방울
+물류 센터 = 실크해트
+가속제 MK.I = 오렌지 주스
+가속제 MK.II = 초록 주스
+가속제 MK.III = 파란 주스
+
+[es-ES]
+# Español. Nombres inventados por un modelo de lenguaje de IA, lo mejor posible: se agradecen correcciones y mejores chistes.
+# Matrices -> gominolas (femenino, como «matriz»), por color
+Matriz Electromagnética = Gominola Azul
+Matriz de Energía = Gominola Roja
+Matriz Estructural = Gominola Amarilla
+matrices estructurales = gominolas amarillas
+Matriz de Información = Gominola Morada
+Matrices de Información = Gominolas Moradas
+Matriz Gravitacional = Gominola Verde
+Matriz Universal = Gominola Blanca
+Matrices Universales = Gominolas Blancas
+Matrices universales = Gominolas blancas
+# Edificios y objetos
+Máquina de Minería Avanzada = Exprimidora de Vetas 2000
+Bots Logísticos = Spinners
+Bot Logístico = Spinner
+Lente de Niebla Oscura = Gota Morada
+Lentes Gravitacionales = Gotas Verdes
+Lente Gravitacional = Gota Verde
+Distribuidores Logísticos = Sombreros de Copa
+Distribuidor Logístico = Sombrero de Copa
+Distribuidor Logíst. = Sombrero de Copa
+Proliferador Mk.I = Zumo de Naranja
+Proliferador Mk.II = Zumo Verde
+Proliferador Mk.III = Zumo Azul
+
+[ru-RU]
+# Русский. Названия придуманы языковой моделью ИИ, насколько возможно: исправления и шутки получше приветствуются.
+# Матрицы -> конфеты по цвету (с падежами, которые встречаются в игре)
+Матрица электромагнетизма = Синяя конфета
+матрицу электромагнетизма = синюю конфету
+Матрица энергии = Красная конфета
+матрицу энергии = красную конфету
+Матрица структуры = Жёлтая конфета
+матрицу структуры = жёлтую конфету
+Матрица информации = Фиолетовая конфета
+матрицу информации = фиолетовую конфету
+Матрица гравитации = Зелёная конфета
+матрицу гравитации = зелёную конфету
+Матрица Вселенной = Белая конфета
+Матрица вселенной = Белая конфета
+матрицу вселенной = белую конфету
+матриц вселенной = белых конфет
+матрицы электромагнетизма = синей конфеты
+матрицы энергии = красной конфеты
+матрицы структуры = жёлтой конфеты
+матрицы информации = фиолетовой конфеты
+матрицы гравитации = зелёной конфеты
+матрицы вселенной = белой конфеты
+# Здания и предметы
+Продвинутая добывающая машина = Выжималка жил 2000
+продвинутую добывающую машину = выжималку жил 2000
+Логистический бот = Спиннер
+логистический бот = спиннер
+логистического бота = спиннера
+логистических ботов = спиннеров
+Лог. бот = Спиннер
+Линза Тёмного тумана = Фиолетовая капля
+Гравитоновая линза = Зелёная капля
+гравитоновой линзы = зелёной капли
+гравитоновые линзы = зелёные капли
+гравитоновую линзу = зелёную каплю
+Логистический распределитель = Цилиндр
+логистический распределитель = цилиндр
+логистического распределителя = цилиндра
+Логист. распред. = Цилиндр
+Лог. распред. = Цилиндр
+Пролифератор Mk.I = Апельсиновый сок
+Пролифератор Mk.II = Зелёный сок
+Пролифератор Mk.III = Синий сок
